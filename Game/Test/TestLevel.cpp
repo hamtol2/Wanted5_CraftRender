@@ -23,7 +23,7 @@ void TestLevel::Initialized()
 	auto defaultMaterial = std::make_shared<DefaultMaterial>();
 	auto textureMappingMaterial
 		= std::make_shared<TextureMappingMaterial>(
-			"Textures/T_Ironman.ctexture"
+			"Textures/T_White.ctexture"
 		);
 
 	// 애셋 로드 테스트.

@@ -1,5 +1,6 @@
 ﻿#include "Shader.h"
 #include "Renderer.h"
+#include "Vertex.h"
 #include <Core/Core.h>
 #include <d3dcompiler.h>
 
@@ -48,8 +49,9 @@ namespace Craft
 		// 정점 셰이더 입력 관련 정보 객체 생성.
 		D3D11_INPUT_ELEMENT_DESC inputLayoutDesc[] =
 		{
-			{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-			{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 }
+			{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0},
+			{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0},
+			{ "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0},
 		};
 
 		ThrowIfFailed(device.CreateInputLayout(

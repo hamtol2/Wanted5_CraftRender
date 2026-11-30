@@ -83,9 +83,9 @@ namespace Craft
 	{
 		return std::make_shared<StaticMesh>(
 			std::vector<Vertex> {
-				Vertex{ Vector3(0.0f, 0.5f, 0.5f), Vector2(0.5f, 0.0f) },
-				Vertex{ Vector3(0.5f, -0.5f, 0.5f), Vector2(1.0f, 1.0f) }, 
-				Vertex{ Vector3(-0.5f, -0.5f, 0.5f), Vector2(0.0f, 1.0f) }
+				Vertex{ Vector3(0.0f, 0.5f, 0.5f), Vector2(0.5f, 0.0f), Vector3(0.0f, 0.0f, -1.0f) },
+				Vertex{ Vector3(0.5f, -0.5f, 0.5f), Vector2(1.0f, 1.0f), Vector3(0.0f, 0.0f, -1.0f) },
+				Vertex{ Vector3(-0.5f, -0.5f, 0.5f), Vector2(0.0f, 1.0f), Vector3(0.0f, 0.0f, -1.0f) }
 			},
 			std::vector<uint32_t> { 0, 1, 2 }
 		);
@@ -95,10 +95,10 @@ namespace Craft
 	{
 		return std::make_shared<StaticMesh>(
 			std::vector<Vertex> {
-				Vertex { Vector3(-0.5f, 0.5f, 0.5f), Vector2(0.0f, 0.0f) },
-				Vertex { Vector3(0.5f, 0.5f, 0.5f), Vector2(1.0f, 0.0f) },
-				Vertex { Vector3(0.5f, -0.5f, 0.5f), Vector2(1.0f, 1.0f) },
-				Vertex{ Vector3(-0.5f, -0.5f, 0.5f), Vector2(0.0f, 1.0f) },
+				Vertex { Vector3(-0.5f, 0.5f, 0.5f), Vector2(0.0f, 0.0f), Vector3(0.0f, 0.0f, -1.0f) },
+				Vertex { Vector3(0.5f, 0.5f, 0.5f), Vector2(1.0f, 0.0f), Vector3(0.0f, 0.0f, -1.0f) },
+				Vertex { Vector3(0.5f, -0.5f, 0.5f), Vector2(1.0f, 1.0f), Vector3(0.0f, 0.0f, -1.0f) },
+				Vertex { Vector3(-0.5f, -0.5f, 0.5f), Vector2(0.0f, 1.0f), Vector3(0.0f, 0.0f, -1.0f) },
 			}, 
 			std::vector<uint32_t> { 0, 1, 2, 0, 2, 3 }
 		);
@@ -146,6 +146,13 @@ namespace Craft
 
 			// 텍스처 좌표(UV) 저장.
 			vertex.uv = { sourceVertex.uv.x, sourceVertex.uv.y };
+
+			// 노멀(법선) 저장.
+			vertex.normal = {
+				sourceVertex.normal.x,
+				sourceVertex.normal.y,
+				sourceVertex.normal.z
+			};
 
 			// 배열에 추가.
 			vertices.emplace_back(std::move(vertex));

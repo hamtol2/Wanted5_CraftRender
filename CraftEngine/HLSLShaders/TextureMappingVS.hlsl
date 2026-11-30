@@ -3,6 +3,7 @@ struct VSInput
 {
     float3 position : POSITION;
     float2 uv : TEXCOORD;
+    float3 normal : NORMAL;
 };
 
 // Vertex Shader Output.
@@ -10,6 +11,7 @@ struct VSOutput
 {
     float4 position : SV_POSITION;
     float2 uv : TEXCOORD;
+    float3 normal : NORMAL;
 };
 
 // transform constant buffer.
@@ -37,6 +39,11 @@ VSOutput main(VSInput input)
     
     // uv.
     output.uv = input.uv;
+    
+    // normal.
+    // -> uniform scaled (ex: scale: 1,1,1 or 0.5,0.5,0.5).
+    // -> needed inverse transpose matrix.
+    output.normal = mul(float4(input.normal, 0.0f), world).xyz;
     
     return output;
 }

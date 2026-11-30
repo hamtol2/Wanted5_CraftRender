@@ -13,5 +13,8 @@ namespace Craft
 
 		// 텍스처 좌표(UV).
 		Vector2 uv;
+
+		// 노멀(법선) - 면과 수직인 방향.
+		Vector3 normal;
 	};
 }
