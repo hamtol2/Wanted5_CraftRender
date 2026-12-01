@@ -27,7 +27,7 @@ namespace Craft
 		std::shared_ptr<T> SpawnActor(Args&& ...args)
 		{
 			// 새로운 액터 생성.
-			std::shared_ptr<T> newActor
+			std::shared_ptr<Actor> newActor
 				= std::make_shared<T>(std::forward<Args>(args)...);
 
 			// 액터 초기화 함수 호출.
@@ -38,14 +38,15 @@ namespace Craft
 
 			// 추가 요청 목록에 새로운 액터 추가.
 			addRequestedActorList.emplace_back(newActor);
-			return newActor;
+
+			return static_pointer_cast<T>(newActor);
 		}
 
 		// 액터 검색 함수.
 		template<typename T, typename = std::enable_if_t<std::is_base_of<Actor, T>::value>>
 		std::shared_ptr<T> FindActor()
 		{
-			for (std::shared_ptr<T> actor : actorList)
+			for (std::shared_ptr<Actor> actor : actorList)
 			{
 				std::shared_ptr<T> targetActor
 					= std::dynamic_pointer_cast<T>(actor);
@@ -55,7 +56,7 @@ namespace Craft
 				}
 			}
 
-			for (std::shared_ptr<T> actor : addRequestedActorList)
+			for (std::shared_ptr<Actor> actor : addRequestedActorList)
 			{
 				std::shared_ptr<T> targetActor
 					= std::dynamic_pointer_cast<T>(actor);

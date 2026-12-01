@@ -33,11 +33,13 @@ float4 main(VSOutput input) : SV_TARGET
     // N dot L.
     float nDotL = saturate(dot(worldNormal, surfaceToLight));
     
+    float halfLambert = pow(nDotL * 0.5f + 0.5f, 2.2);
+    
     // ambient light.
     float3 ambient = baseColor.rgb * ambientIntensity;
     
     // diffuse light.
-    float3 diffuse = baseColor.rgb * lightColor * lightIntensity * nDotL;
+    float3 diffuse = baseColor.rgb * lightColor * lightIntensity * halfLambert;
     
     return float4(ambient + diffuse, 1.0f);
     //return float4(-lightDirection, 1.0f);

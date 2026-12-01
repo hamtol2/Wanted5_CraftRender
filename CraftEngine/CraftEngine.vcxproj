@@ -103,8 +103,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Actor\CameraActor.cpp" />
+    <ClCompile Include="Actor\DirectionalLightActor.cpp" />
     <ClCompile Include="Component\CameraComponent.cpp" />
     <ClCompile Include="Component\Component.cpp" />
+    <ClCompile Include="Component\DirectionalLightComponent.cpp" />
+    <ClCompile Include="Component\LightComponent.cpp" />
     <ClCompile Include="Component\StaticMeshComponent.cpp" />
     <ClCompile Include="Component\TransformComponent.cpp" />
     <ClCompile Include="Core\Engine.cpp" />
@@ -131,8 +134,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Actor\CameraActor.h" />
+    <ClInclude Include="Actor\DirectionalLightActor.h" />
     <ClInclude Include="Component\CameraComponent.h" />
     <ClInclude Include="Component\Component.h" />
+    <ClInclude Include="Component\DirectionalLightComponent.h" />
+    <ClInclude Include="Component\LightComponent.h" />
     <ClInclude Include="Component\StaticMeshComponent.h" />
     <ClInclude Include="Component\TransformComponent.h" />
     <ClInclude Include="Core\Core.h" />
