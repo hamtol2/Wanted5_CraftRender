@@ -83,10 +83,12 @@ namespace Craft
 
 	void Renderer::SubmitCamera(
 		const Matrix4& viewMatrix,
-		const Matrix4& projectionMatrix)
+		const Matrix4& projectionMatrix,
+		const Vector3& cameraPosition)
 	{
 		cameraData.viewMatrix = viewMatrix;
 		cameraData.projectionMatrix = projectionMatrix;
+		cameraData.position = cameraPosition;
 	}
 
 	void Renderer::SubmitDirectionalLight(
@@ -171,6 +173,7 @@ namespace Craft
 
 		// 정점 셰이더에 상수 버퍼(카메라 버퍼) 바인딩.
 		context->VSSetConstantBuffers(1, 1, &cameraBuffer);
+		context->PSSetConstantBuffers(1, 1, &cameraBuffer);
 
 		// 라이트 버퍼 업데이트.
 		UpdateLightBuffer();

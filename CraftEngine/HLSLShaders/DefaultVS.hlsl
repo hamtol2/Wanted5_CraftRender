@@ -18,6 +18,9 @@ cbuffer CameraBuffer : register(b1)
 {
     row_major matrix view;
     row_major matrix projection;
+    
+    float3 cameraPosition;
+    float cameraPadding;
 };
 
 float4 main(VSInput input) : SV_POSITION

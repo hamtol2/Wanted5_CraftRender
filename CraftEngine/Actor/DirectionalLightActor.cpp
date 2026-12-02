@@ -9,7 +9,7 @@ namespace Craft
 		Actor::Initialized();
 
 		// 회전 설정.
-		GetTransform().rotation = Vector3(45.0f, 30.0f, 0.0f);
+		GetTransform().rotation = Vector3(45.0f, 0.0f, 0.0f);
 
 		// 라이트 컴포넌트 추가.
 		auto lightComponent = AddComponent<DirectionalLightComponent>();
@@ -22,6 +22,6 @@ namespace Craft
 		Actor::Tick(deltaTime);
 
 		// 테스트 회전.
-		GetTransform().rotation.y += 90.0f * deltaTime;
+		//GetTransform().rotation.y += 90.0f * deltaTime;
 	}
 }

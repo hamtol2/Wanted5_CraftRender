@@ -35,6 +35,9 @@ rem exit /b 1 -> 프로그램 종료 시 실패 코드 1을 남기고 종료.
 "%IMPORTER%" "%SOURCE_DIR%" "%OUTPUT_DIR%"
 rem CraftAssetImporter를 실행.
 
+xcopy "%OUTPUT_DIR%" "%ROOT_DIR%\Bin\Debug\Assets\Imported\" /e /y /i
+xcopy "%OUTPUT_DIR%" "%ROOT_DIR%\Bin\Release\Assets\Imported\" /e /y /i
+
 exit /b %errorlevel%
 rem CraftAssetImporter를 실행하면서 프로그램에서 반환 받은
 rem 결과 코드(%errorlevel%)를 그대로 반환하면서 종료.

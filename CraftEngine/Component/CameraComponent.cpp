@@ -38,7 +38,7 @@ namespace Craft
 			farDistance
 		);
 
-		Renderer::Get().SubmitCamera(view, projection);
+		Renderer::Get().SubmitCamera(view, projection, transform.position);
 	}
 
 	void CameraComponent::SetProjection(
