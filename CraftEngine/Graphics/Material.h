@@ -40,16 +40,37 @@ namespace Craft
 	{
 	public:
 		TextureMappingMaterial(const std::string& texturePath);
-		~TextureMappingMaterial() = default;
+		TextureMappingMaterial(
+			const std::string& texturePath,
+			const std::string& specularTexturePath
+		);
+		~TextureMappingMaterial();
+
+		// Setter.
+		void SetSpecularStrength(float newStrength);
+		void SetSpecularPower(float newPower);
 
 	private:
 		virtual void Bind() const override;
+
+	private:
+		// 상수 버퍼 생성 및 업데이트 함수.
+		void CreateMaterialBuffer();
+		void UpdateMaterialBuffer() const;
 
 	private:
 		// 셰이더.
 		std::shared_ptr<Shader> shader;
 
 		// 텍스처.
-		std::shared_ptr<Texture> texture;
+		std::shared_ptr<Texture> texture;			// BaseColor.
+		std::shared_ptr<Texture> specularTexture;	// Specular.
+
+		// 스페큘러 적용에 사용할 속성.
+		float specularStrength = 1.0f;
+		float specularPower = 32.0f;
+
+		// 속성을 전달하는데 사용할 버퍼.
+		ID3D11Buffer* materialBuffer = nullptr;
 	};
 }
