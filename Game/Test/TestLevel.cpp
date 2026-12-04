@@ -25,7 +25,7 @@ void TestLevel::Initialized()
 	auto defaultMaterial = std::make_shared<DefaultMaterial>();
 	auto textureMappingMaterial
 		= std::make_shared<TextureMappingMaterial>(
-			"ABCD/Textures/T_White.ctexture"
+			"Textures/T_White.ctexture"
 		);
 
 	textureMappingMaterial->SetSpecularStrength(1.0f);
