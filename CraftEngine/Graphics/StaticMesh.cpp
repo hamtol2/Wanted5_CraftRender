@@ -162,7 +162,7 @@ namespace Craft
 			};
 
 			// 바이탄젠트 저장.
-			vertex.tangent = {
+			vertex.bitangent = {
 				sourceVertex.bitangent.x,
 				sourceVertex.bitangent.y,
 				sourceVertex.bitangent.z

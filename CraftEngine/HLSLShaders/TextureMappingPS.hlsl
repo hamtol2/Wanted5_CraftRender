@@ -127,7 +127,10 @@ float4 main(VSOutput input) : SV_TARGET
         * specularStrength
         * specularMask;
     
-    //return float4(ambient + diffuse + specular, 1.0f);
+    return float4(ambient + diffuse + specular, 1.0f);
     //return float4(-lightDirection, 1.0f);
-    return float4(worldNormal, 1.0f);
+    //return float4(worldNormal, 1.0f);
+    //return float4(input.bitangent, 1.0f);
+    //return float4(normalTexture.Sample(normalSampler, input.uv).xyz, 1.0f);
+
 }
