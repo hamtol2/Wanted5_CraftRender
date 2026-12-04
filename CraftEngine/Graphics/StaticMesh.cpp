@@ -154,6 +154,20 @@ namespace Craft
 				sourceVertex.normal.z
 			};
 
+			// 탄젠트 저장.
+			vertex.tangent = {
+				sourceVertex.tangent.x,
+				sourceVertex.tangent.y,
+				sourceVertex.tangent.z
+			};
+
+			// 바이탄젠트 저장.
+			vertex.tangent = {
+				sourceVertex.bitangent.x,
+				sourceVertex.bitangent.y,
+				sourceVertex.bitangent.z
+			};
+
 			// 배열에 추가.
 			vertices.emplace_back(std::move(vertex));
 		}

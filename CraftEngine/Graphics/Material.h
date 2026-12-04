@@ -44,6 +44,11 @@ namespace Craft
 			const std::string& texturePath,
 			const std::string& specularTexturePath
 		);
+		TextureMappingMaterial(
+			const std::string& texturePath,
+			const std::string& normalTexturePath,
+			const std::string& specularTexturePath
+		);
 		~TextureMappingMaterial();
 
 		// Setter.
@@ -64,6 +69,7 @@ namespace Craft
 
 		// 텍스처.
 		std::shared_ptr<Texture> texture;			// BaseColor.
+		std::shared_ptr<Texture> normalTexture;			// BaseColor.
 		std::shared_ptr<Texture> specularTexture;	// Specular.
 
 		// 스페큘러 적용에 사용할 속성.

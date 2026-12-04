@@ -4,6 +4,8 @@ struct VSInput
     float3 position : POSITION;
     float2 uv : TEXCOORD;
     float3 normal : NORMAL;
+    float3 tangent : TANGENT;
+    float3 bitangent : BITANGENT;
 };
 
 // Vertex Shader Output.
@@ -13,6 +15,8 @@ struct VSOutput
     float2 uv : TEXCOORD0;
     float3 normal : NORMAL;
     float3 worldPosition : TEXCOORD1;
+    float3 tangent : TANGENT;
+    float3 bitangent : BITANGENT;
 };
 
 // transform constant buffer.
@@ -47,7 +51,10 @@ VSOutput main(VSInput input)
     // normal.
     // -> uniform scaled (ex: scale: 1,1,1 or 0.5,0.5,0.5).
     // -> needed inverse transpose matrix.
-    output.normal = mul(float4(input.normal, 0.0f), world).xyz;
+    output.normal = normalize(mul(float4(input.normal, 0.0f), world).xyz);
+    
+    output.tangent = normalize(mul(float4(input.tangent, 0.0f), world).xyz);
+    output.bitangent = normalize(mul(float4(input.bitangent, 0.0f), world).xyz);
     
     // world position.
     output.worldPosition = worldPosition.xyz;

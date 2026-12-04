@@ -24,12 +24,13 @@ namespace Craft
 	struct TextureMappingMaterialBufferData
 	{
 		// 스페큘러 텍스처 사용 여부.
+		uint32_t useNormalMap = 0;
 		uint32_t useSpecularMap = 0;
 		float specularStrength = 1.0f;
 		float specularPower = 32.0f;
 
 		// 16바이트 정렬을 위해 패딩 추가.
-		float padding = 0.0f;
+		//float padding = 0.0f;
 	};
 
 	TextureMappingMaterial::TextureMappingMaterial(const std::string& texturePath)
@@ -45,6 +46,19 @@ namespace Craft
 		const std::string& specularTexturePath)
 		: shader(ShaderManager::Get().LoadShader(L"TextureMapping")),
 		texture(TextureManager::Get().LoadTexture(texturePath)),
+		specularTexture(TextureManager::Get().LoadTexture(specularTexturePath))
+	{
+		// 상수 버퍼 생성.
+		CreateMaterialBuffer();
+	}
+
+	TextureMappingMaterial::TextureMappingMaterial(
+		const std::string& texturePath, 
+		const std::string& normalTexturePath, 
+		const std::string& specularTexturePath)
+		: shader(ShaderManager::Get().LoadShader(L"TextureMapping")),
+		texture(TextureManager::Get().LoadTexture(texturePath)),
+		normalTexture(TextureManager::Get().LoadTexture(normalTexturePath)),
 		specularTexture(TextureManager::Get().LoadTexture(specularTexturePath))
 	{
 		// 상수 버퍼 생성.
@@ -74,6 +88,12 @@ namespace Craft
 		shader->Bind();
 		texture->Bind(0);
 
+		// 노멀 맵 사용 중이면 바인딩.
+		if (normalTexture)
+		{
+			normalTexture->Bind(1);
+		}
+
 		// 스페큘러 맵이 사용 중이면 바인딩.
 		if (specularTexture)
 		{
@@ -92,6 +112,7 @@ namespace Craft
 	{
 		// 버퍼 데이터 생성 및 설정.
 		TextureMappingMaterialBufferData bufferData = {};
+		bufferData.useNormalMap = normalTexture ? 1 : 0;
 		bufferData.useSpecularMap = specularTexture ? 1 : 0;
 		bufferData.specularStrength = specularStrength;
 		bufferData.specularPower = specularPower;
@@ -121,6 +142,7 @@ namespace Craft
 	{
 		// 버퍼 데이터 생성 및 설정.
 		TextureMappingMaterialBufferData bufferData = {};
+		bufferData.useNormalMap = normalTexture ? 1 : 0;
 		bufferData.useSpecularMap = specularTexture ? 1 : 0;
 		bufferData.specularStrength = specularStrength;
 		bufferData.specularPower = specularPower;

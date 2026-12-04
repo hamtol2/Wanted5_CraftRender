@@ -4,6 +4,8 @@ struct VSOutput
     float2 uv : TEXCOORD;
     float3 normal : NORMAL;
     float3 worldPosition : TEXCOORD1;
+    float3 tangent : TANGENT;
+    float3 bitangent : BITANGENT;
 };
 
 // camer constant buffer.
@@ -28,27 +30,57 @@ cbuffer LightBuffer : register(b2)
 // Material Buffer.
 cbuffer TextureMappingMaterialBufferData : register(b3)
 {
+    uint useNormalMap;
     uint useSpecularMap;
     float specularStrength;
     float specularPower;
 
-    float materialPadding;
+    //float materialPadding;
 };
 
 // Texture.
 Texture2D diffuseTexture : register(t0);
+Texture2D normalTexture : register(t1);
 Texture2D specularTexture : register(t2);
 
 // Sampler.
 SamplerState diffuseSampler : register(s0);
+SamplerState normalSampler : register(s1);
 SamplerState specularSampler : register(s2);
+
+float3 ResolveWorldNormal(VSOutput input)
+{
+    // get vertex normal.
+    float3 vertexNormal = normalize(input.normal);
+
+    // if not using normal map.
+    if (useNormalMap == 0)
+    {
+        return vertexNormal;
+    }
+
+    // get tangent and bitangent.
+    float3 tangent = normalize(input.tangent);
+    float3 bitangent = normalize(input.bitangent);
+    
+    // make tangent to world tanformation matrix.
+    float3x3 tangentToWorld = float3x3(tangent, bitangent, vertexNormal);
+    
+    // get tangent normal from normalMap texture.
+    float3 tangentNormal = normalTexture.Sample(normalSampler, input.uv).xyz;
+    tangentNormal = normalize(tangentNormal * 2.0f - 1.0f);
+    
+    // transform tangent normal to world normal and return.
+    return normalize(mul(tangentNormal, tangentToWorld));
+}
 
 float4 main(VSOutput input) : SV_TARGET
 {
     float4 baseColor = diffuseTexture.Sample(diffuseSampler, input.uv);
     
     // get world normal.
-    float3 worldNormal = normalize(input.normal);
+    //float3 worldNormal = normalize(input.normal);
+    float3 worldNormal = ResolveWorldNormal(input);
     
     // surface to light vector.
     float3 surfaceToLight = normalize(-lightDirection);
@@ -95,6 +127,7 @@ float4 main(VSOutput input) : SV_TARGET
         * specularStrength
         * specularMask;
     
-    return float4(ambient + diffuse + specular, 1.0f);
+    //return float4(ambient + diffuse + specular, 1.0f);
     //return float4(-lightDirection, 1.0f);
+    return float4(worldNormal, 1.0f);
 }
